@@ -1,6 +1,7 @@
 name: Build & Publish wheels
 on:
-  workflow_dispatch
+  workflow_dispatch:
+  pull_request:
 
 
 jobs:
@@ -132,6 +133,7 @@ jobs:
 
   upload_pypi:
     name: Publish to PyPI
+    if: github.event_name == 'workflow_dispatch'
     needs: [build_wheels, build_wheels_qemu, build_wheels_ubuntu_manylinux, build_wheels_ubuntu_musllinux, build_sdist]
     runs-on: ubuntu-latest
     environment: release
